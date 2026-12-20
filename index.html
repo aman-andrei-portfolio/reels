@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23171a21%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23e1322b%22/%3E%3C/svg%3E">
+<title>Aman Shorts Studio · reels din live-urile tale</title>
+<meta name="description" content="Transformăm live-urile tale în reels verticale cu subtitrări în română. Tu doar alegi ce îți place.">
+<meta property="og:title" content="Reels din live-urile tale, fără să stai tu la montaj">
+<meta property="og:description" content="Găsim fazele bune, le montăm 9:16 cu subtitrări în română, tu doar le aprobi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#e9ecf0; --paper-2:#dfe3e9; --ink:#171a21; --ink-2:#4a5160; --line:#c7cdd6;
+  --rec:#e1322b; --rec-soft:rgba(225,50,43,.1); --screen:#1d2029; --ok:#1f8a5b;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* antet */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--display);text-decoration:none}
+.rec{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--body);color:var(--rec);padding:6px 10px;border:1.5px solid var(--rec);border-radius:20px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.top-cta{font:600 15px/1 var(--body);text-decoration:none;padding:11px 18px;border-radius:10px;background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding-top:56px;padding-bottom:24px}
+.hero h1{font:800 clamp(40px,7.2vw,92px)/.98 var(--display);letter-spacing:-.025em;margin:0 0 22px;max-width:13ch}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--body);padding:17px 24px;border-radius:12px;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.sec:hover{background:var(--ink);color:#fff}
+
+/* banda live-ului: elementul principal */
+.vod{margin:64px 0 0;position:relative}
+.vod-head{display:flex;justify-content:space-between;font:500 14px/1 var(--body);color:var(--ink-2);margin-bottom:10px}
+.strip{position:relative;height:84px;border-radius:12px;background:var(--screen);overflow:hidden}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.mark{position:absolute;top:0;bottom:0;width:3px;background:var(--rec);box-shadow:0 0 0 4px rgba(225,50,43,.25)}
+.mark span{position:absolute;top:8px;left:8px;font:600 12px/1 var(--body);color:#fff;background:var(--rec);padding:4px 6px;border-radius:5px;white-space:nowrap}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,200px));justify-content:space-between;gap:22px;margin-top:26px}
+@media (min-width:861px){.phones{padding:0 4%}}
+.phone{aspect-ratio:9/16;border-radius:22px;background:var(--screen);border:6px solid var(--ink);position:relative;overflow:hidden;
+  opacity:0;transform:translateY(26px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.phone:nth-child(2){animation-delay:.12s}.phone:nth-child(3){animation-delay:.24s}.phone:nth-child(4){animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.cam{position:absolute;left:0;right:0;top:0;height:35%;background:radial-gradient(circle at 50% 78%,#6a5a7a 0 24%,transparent 25%),radial-gradient(circle at 50% 42%,#a58f86 0 13%,transparent 14%),linear-gradient(#3b2f4d,#2a2236)}
+.cam::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:36px;background:linear-gradient(transparent,rgba(29,32,41,.95),transparent);filter:blur(4px)}
+.game{position:absolute;left:0;right:0;bottom:0;top:35%;background:linear-gradient(170deg,#2f4a5c,#22333f 55%,#1a2630)}
+.game i{position:absolute;bottom:18%;left:12%;width:30%;height:22%;background:#3e5b6d;border-radius:4px}
+.game i+i{left:52%;width:34%;height:30%;background:#34505f}
+.cap{position:absolute;left:8%;right:8%;top:44%;text-align:center;font:800 clamp(13px,1.7vw,21px)/1.15 var(--display);color:#fff;
+  text-shadow:0 0 3px #000,0 0 3px #000,0 2px 0 #000,0 -2px 0 #000,2px 0 0 #000,-2px 0 0 #000;text-transform:uppercase}
+.cap b{color:#ffd400}
+.ph-meta{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;font:600 11px/1 var(--body);color:rgba(255,255,255,.75)}
+
+/* secțiuni */
+section{padding:96px 0 0}
+h2{font:800 clamp(30px,4.4vw,52px)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 18px;max-width:18ch}
+.sub{color:var(--ink-2);max-width:60ch;margin:0 0 40px;font-size:18px}
+
+/* pașii: chiar sunt o secvență */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.steps li{padding:26px 28px 6px 0}
+.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
+.steps .n{font:800 56px/1 var(--display);color:var(--rec);display:block;margin-bottom:14px}
+.steps h3{font:700 22px/1.2 var(--display);margin:0 0 8px}
+.steps p{margin:0;color:var(--ink-2)}
+
+/* ce primești: listă cu definiții */
+.get{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:0}
+.get div{padding:22px 0;border-bottom:1px solid var(--line)}
+.get dt{font:700 20px/1.25 var(--display);margin-bottom:6px}
+.get dd{margin:0;color:var(--ink-2)}
+
+/* aprobarea */
+.approve{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.mock{background:var(--screen);border-radius:24px;padding:22px;color:#fff;max-width:380px;justify-self:center;width:100%}
+.mock-h{display:flex;justify-content:space-between;align-items:center;font:600 14px/1 var(--body);color:rgba(255,255,255,.7);margin-bottom:14px}
+.mock-card{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;background:#222}
+.mock-card .cam{height:38%}.mock-card .game{top:38%}
+.mock-card .cap{top:47%;font-size:20px}
+.mock-t{font:600 16px/1.35 var(--body);margin:14px 0 12px}
+.mock-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock-b span{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;font:700 17px/1 var(--body)}
+.mock-b .no{border:1.5px solid #ff6b62;color:#ff6b62}.mock-b .ok{background:#2fbf7f;color:#052114}
+.notif{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
+.notif i{width:34px;height:34px;border-radius:9px;background:var(--rec);flex:none}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+
+/* plata */
+.pay{background:var(--ink);color:#fff;border-radius:28px;padding:64px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.pay h2{color:#fff;max-width:16ch}
+.pay p{color:rgba(255,255,255,.72);margin:0;max-width:52ch}
+.pay ul{list-style:none;margin:0;padding:0}
+.pay li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-weight:500}
+.pay li:last-child{border:0}
+
+/* întrebări */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font:700 20px/1.3 var(--display);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font:500 28px/1 var(--body);color:var(--rec);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--ink-2);max-width:64ch}
+
+/* contact */
+.end{padding-top:110px;padding-bottom:120px}
+.end h2{font-size:clamp(36px,6vw,74px);max-width:14ch}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+.contact .btn{justify-content:center;font:600 16px/1.2 var(--body);background:transparent;color:var(--ink);cursor:pointer;word-break:break-all;text-align:center}
+.contact .btn.main{background:var(--rec);color:#fff}
+.note{color:var(--ink-2);margin:16px 0 0;font-size:15px}
+@media (max-width:560px){.contact{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--line);padding-top:26px;padding-bottom:40px;color:var(--ink-2);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (min-width:861px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;column-gap:40px;align-items:start}
+  .hero>.rec,.hero>h1,.hero>.lead,.hero>.btns{grid-column:1}
+  .hero>.rec{justify-self:start}
+  .hero>.phones{grid-column:2;grid-row:1 / span 4;display:block;position:relative;height:470px;padding:0;margin:0}
+  .hero>.phones .phone{position:absolute;width:196px;top:30px}
+  .hero>.phones .phone:nth-child(1){left:0;rotate:-7deg;z-index:1}
+  .hero>.phones .phone:nth-child(2){left:117px;top:0;z-index:3}
+  .hero>.phones .phone:nth-child(3){left:234px;rotate:7deg;z-index:2}
+  .hero>.phones .phone:nth-child(4){display:none}
+  .hero>.vod{grid-column:1 / -1;margin-top:44px}
+  .hero{padding-top:40px}
+}
+@media (max-width:860px){
+  .phones{grid-template-columns:repeat(2,1fr);gap:14px;padding:0}
+  .steps{grid-template-columns:1fr}.steps li,.steps li+li{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .get{grid-template-columns:1fr}
+  .approve{grid-template-columns:1fr}
+  .pay{grid-template-columns:1fr;padding:44px 26px}
+  section{padding-top:72px}
+  .top-cta{display:none}
+  .mark span{font-size:10px;padding:3px 4px}
+}
+@media (max-width:560px){.mark span{display:none}.mark{width:4px}}
+@media (prefers-reduced-motion:reduce){.phone{animation:none;opacity:1;transform:none}.rec::before{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#">Aman Shorts Studio</a>
+  <a class="top-cta" href="#contact">Vreau reels</a>
+</header>
+
+<main>
+<div class="wrap hero">
+  <span class="rec">din live-ul tău</span>
+  <h1>Tu faci live. Noi scoatem reelurile.</h1>
+  <p class="lead">Din fiecare live de 3–5 ore găsim fazele care chiar prind, le montăm vertical, cu subtitrări în română, și ți le punem pe un site doar al tău. Tu te uiți, apeși ✓ și le postezi.</p>
+  <div class="btns"><a class="btn main" href="#contact">Hai să vorbim</a><a class="btn sec" href="#cum">Cum funcționează</a></div>
+
+  <div class="phones" aria-hidden="true">
+    <div class="phone"><div class="cam"></div><div class="game"><i></i><i></i></div><div class="cap">Ce faci, <b>frate</b>?!</div><div class="ph-meta"><span>0:28</span><span>9:16</span></div></div>
+    <div class="phone"><div class="cam"></div><div class="game"><i></i><i></i></div><div class="cap">Iese la <b>poliție</b></div><div class="ph-meta"><span>0:34</span><span>9:16</span></div></div>
+    <div class="phone"><div class="cam"></div><div class="game"><i></i><i></i></div><div class="cap">N-avem <b>ușă</b>, bă</div><div class="ph-meta"><span>0:22</span><span>9:16</span></div></div>
+    <div class="phone"><div class="cam"></div><div class="game"><i></i><i></i></div><div class="cap">Stai, că <b>vine</b>!</div><div class="ph-meta"><span>0:31</span><span>9:16</span></div></div>
+  </div>
+  <div class="vod" aria-label="Un live de 4 ore din care am scos 4 reels">
+    <div class="vod-head"><span>Live-ul tău · 4 h 12 min</span><span>4 faze alese</span></div>
+    <div class="strip">
+      <svg viewBox="0 0 1000 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#3a3f4d" d="M0 52 L20 46 L40 55 L60 40 L80 50 L100 44 L120 58 L140 38 L160 52 L180 47 L200 56 L220 30 L240 50 L260 45 L280 57 L300 41 L320 52 L340 48 L360 22 L380 49 L400 54 L420 43 L440 51 L460 46 L480 57 L500 39 L520 50 L540 47 L560 55 L580 26 L600 50 L620 44 L640 56 L660 42 L680 52 L700 47 L720 55 L740 40 L760 51 L780 18 L800 49 L820 53 L840 44 L860 52 L880 46 L900 55 L920 42 L940 50 L960 47 L980 54 L1000 48 L1000 84 L0 84 Z"/></svg>
+      <div class="mark" style="left:22%"><span>0:52 râs</span></div>
+      <div class="mark" style="left:36%"><span>1:31 poliția</span></div>
+      <div class="mark" style="left:58%"><span>2:26 fail</span></div>
+      <div class="mark" style="left:78%"><span>3:17 bătaie</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="cum"><div class="wrap">
+  <h2>Cum funcționează</h2>
+  <p class="sub">Ne dai linkul canalului. De acolo, totul merge singur, fără parole și fără să instalezi ceva.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>Ne dai canalul</h3><p>Linkul de YouTube sau Kick. Live-urile tale noi le găsim singuri, imediat ce se termină.</p></li>
+    <li><span class="n">2</span><h3>Alegem și montăm</h3><p>Ascultăm tot live-ul, păstrăm doar fazele cu început, poantă și final, și le montăm 9:16 cu subtitrări.</p></li>
+    <li><span class="n">3</span><h3>Tu aprobi și descarci</h3><p>Primești notificare pe telefon. Pe site-ul tău apeși ✓ sau ✗ și descarci reelurile bune, gata de postat.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce primești în fiecare reel</h2>
+  <p class="sub">Formatul care merge pe TikTok, Shorts și Reels, făcut pentru streameri care joacă și vorbesc mult.</p>
+  <dl class="get">
+    <div><dt>Camera sus, jocul jos</dt><dd>Fața ta întreagă în partea de sus, jocul dedesubt, cu trecere fină între ele. Găsim camera singuri, chiar dacă ai ramă.</dd></div>
+    <div><dt>Subtitrări în română</dt><dd>Ce zici apare pe ecran, în ritmul vocii tale, ca reelul să meargă și fără sunet.</dd></div>
+    <div><dt>Faze întregi, cu context</dt><dd>Nu tăiem în mijlocul poveștii. Fiecare reel are începutul care o explică și se termină pe poantă.</dd></div>
+    <div><dt>Titlu care oprește scroll-ul</dt><dd>Primele 3 secunde contează cel mai mult, așa că fiecare reel începe cu replica cea mai tare.</dd></div>
+    <div><dt>Meme și sunete potrivite</dt><dd>Doar unde se potrivesc cu ce zici: sirenă când vine poliția, ușă care scârțâie. Nimic pus aiurea, nimic peste fața ta.</dd></div>
+    <div><dt>Calitate 2K</dt><dd>Fișierul întreg, fără watermark-ul nostru, gata de urcat pe orice platformă.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="wrap approve">
+  <div>
+    <h2>Nimic nu iese fără ✓-ul tău</h2>
+    <p class="sub">Ai un site doar al tău, de pe care vezi fiecare reel înainte să-l descarci. Merge pe telefon, ca o aplicație.</p>
+    <ul class="checks">
+      <li>Notificare pe telefon când ai reels noi</li>
+      <li>✓ îl păstrezi, ✗ dispare de tot</li>
+      <li>Poți cere refacerea, cu ce vrei schimbat</li>
+      <li>Vezi ce ai descărcat, pe săptămâni</li>
+    </ul>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="notif"><i></i><span><b>Ai 6 reels noi de aprobat</b><br>Deschide și alege ✓ sau ✗</span></div>
+    <div class="mock-h"><span>De aprobat</span><span>1 din 6</span></div>
+    <div class="mock-card"><div class="cam"></div><div class="game"><i></i><i></i></div><div class="cap">Iese la <b>poliție</b></div></div>
+    <div class="mock-t">Fuga de poliție cu mașina furată</div>
+    <div class="mock-b"><span class="no">✗ Nu</span><span class="ok">✓ OK</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="pay">
+    <div><h2>Plătești doar ce folosești</h2><p>Fără abonament și fără contract lung. Stabilim împreună un preț pe reel, iar la final de săptămână plătești doar reelurile pe care le-ai aprobat și descărcat.</p></div>
+    <ul><li>Fără abonament lunar</li><li>Respinse = gratis</li><li>Plata o dată pe săptămână</li><li>Te oprești oricând</li></ul>
+  </div>
+</div></section>
+
+<section><div class="wrap faq">
+  <h2>Întrebări</h2>
+  <details><summary>Ce trebuie să fac eu?</summary><p>Să ne dai linkul canalului și să intri pe site când primești notificarea. Restul îl facem noi: găsim live-urile, alegem fazele, montăm.</p></details>
+  <details><summary>Îmi trebuie parola de la canal?</summary><p>Nu. Lucrăm doar cu live-urile publice. Nu cerem acces la contul tău și nu postăm nimic în numele tău.</p></details>
+  <details><summary>Ale cui sunt reelurile?</summary><p>Ale tale. Sunt făcute din conținutul tău, le descarci și le postezi tu, pe canalele tale.</p></details>
+  <details><summary>Cât de repede le primesc?</summary><p>De obicei în aceeași zi după ce se termină live-ul. Live-urile foarte lungi pot dura mai mult.</p></details>
+  <details><summary>Câte reels pe zi?</summary><p>Cât vrei tu și cât dă live-ul. Nu umplem cu faze slabe: dacă un live n-are faze bune, primești mai puține.</p></details>
+  <details><summary>Merge și pe Kick?</summary><p>Da, pe YouTube și pe Kick. Pentru alte platforme, scrie-ne.</p></details>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap">
+  <h2>Hai să facem un test pe live-ul tău.</h2>
+  <p class="sub">Ne trimiți linkul unui live și îți facem câteva reels gratis, să vezi cum arată înainte să hotărăști ceva.</p>
+  <div class="contact">
+    <a class="btn main" href="https://wa.me/40750274138?text=Salut!%20Sunt%20streamer%20%C8%99i%20vreau%20reels%20din%20live-urile%20mele." target="_blank" rel="noopener">Scrie-mi pe WhatsApp</a>
+    <a class="btn sec" href="https://instagram.com/costi1andrei" target="_blank" rel="noopener">Instagram · @costi1andrei</a>
+    <a class="btn sec" href="mailto:anndreiconstantinn@yahoo.com?subject=Reels%20din%20live-urile%20mele">anndreiconstantinn@yahoo.com</a>
+    <button class="btn sec" type="button" onclick="copyDiscord(this)">Discord · costi1andrei</button>
+  </div>
+  <p class="note">WhatsApp: 0750 274 138</p>
+<script>
+function copyDiscord(b){const t='costi1andrei',done=()=>{const o=b.textContent;b.textContent='Copiat: costi1andrei';setTimeout(()=>b.textContent=o,1800)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,done);else done()}
+</script>
+</div></section>
+</main>
+
+<footer class="wrap foot"><span>Aman Shorts Studio</span><span>Reels din live-uri, în română</span></footer>
+</body>
+</html>
